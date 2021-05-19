@@ -7,6 +7,7 @@ use ApiPlatform\Core\Bridge\Doctrine\Orm\Util\QueryNameGeneratorInterface;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Extension\QueryCollectionExtensionInterface;
 use ApiPlatform\Core\Bridge\Doctrine\Orm\Extension\QueryItemExtensionInterface;
 use App\Entity\Customer;
+use App\Entity\Reseller;
 use Symfony\Component\Security\Core\Security;
 
 class SearchCustomerLinkedToReseller implements QueryCollectionExtensionInterface, QueryItemExtensionInterface
@@ -31,7 +32,7 @@ class SearchCustomerLinkedToReseller implements QueryCollectionExtensionInterfac
     private function addWhere(QueryBuilder $queryBuilder, string $resourceClass): void
     {
         $reseller =  $this->security->getUser();
-        if ($resourceClass === Customer::class) {
+        if ($resourceClass === Customer::class && $reseller instanceof Reseller) {
             $alias = $queryBuilder->getRootAliases()[0];
             $queryBuilder->andWhere("$alias.customersResellers = :current_reseller")
                          ->setParameter('current_reseller', $reseller->getId());
