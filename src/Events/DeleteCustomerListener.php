@@ -37,11 +37,12 @@ final class DeleteCustomerListener implements EventSubscriberInterface
         $customer = $event->getControllerResult();
         $reseller = $this->security->getUser();
 
-        if ($customer instanceof Customer && $customer->getcustomersResellers()->getId() !== $reseller->getId()) {
-            throw new AccessDeniedException("Prohibited operation. You can not delete other customer  if is not your.");
-        } elseif ($reseller->getRoles() !== ['ROLE_RESELLER']) {
-            throw new AccessDeniedException("Prohibited operation. You can only delete a customer defined with the property ROLE_USER.");
-        } elseif (Request::METHOD_DELETE === $method) {
+        if ($customer instanceof Customer && Request::METHOD_DELETE === $method) {
+            if ($customer->getCustomersResellers()->getId() !== $reseller->getId()) {
+                throw new AccessDeniedException("Prohibited operation. You can not delete other customer  if is not your.");
+            } elseif ($reseller->getRoles() !== ['ROLE_RESELLER']) {
+                throw new AccessDeniedException("Prohibited operation. You can only delete a customer defined with the property ROLE_USER.");
+            }
             $data = ['message' => 'Customer has deleted !','Content-Type' => 'application/json'];
             $response = new JsonResponse($data, 200);
             $event->setResponse($response);
