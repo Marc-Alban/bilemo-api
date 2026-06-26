@@ -1,16 +1,32 @@
-BileMo
-Repository containing the code for OpenClassrooms PHP Application Developer Path Project 7.
+# 📱 BileMo API
 
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/a04585b6f6a84b7eb998a4b11efc1ae6)](https://www.codacy.com/gh/Marc-Alban/Bilemo-OC-P7/dashboard?utm_source=github.com&amp;utm_medium=referral&amp;utm_content=Marc-Alban/Bilemo-OC-P7&amp;utm_campaign=Badge_Grade)
+![Symfony](https://img.shields.io/badge/Symfony-000000?style=for-the-badge&logo=symfony&logoColor=white)
+![API REST](https://img.shields.io/badge/API_REST-FF4F8B?style=for-the-badge&logo=api&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=JSON%20web%20tokens&logoColor=white)
 
+> Une API Web RESTful B2B développée sous Symfony pour la consultation d'un catalogue de téléphones mobiles.
 
-Installation Instructions:
-Clone or download the contents of the GitHub repository: git clone https://github.com/quentinboinet/bilemo.git
-Create your DB with the file located at the root entitled ". env" then added . local to replace the database setting values.
-Install project dependencies with: composer install or update
-Create the database with the following command: php bin/console doctrine:database:create
-Initialized the migration with the command: php bin/console migration:migrate
-Run migrations with the command: php bin/console doctrine:migrations:migrate
-Then import the initial dataset with: php bin/console doctrine:fixtures:load
-To run the server, run the command php bin/console server:run or symfony serve -d
-Bravo, your API is now available at: localhost:8000! You can test it via Postman or any other tool of your choice.
+Ce projet met en œuvre les bonnes pratiques de création d'API : authentification JWT, pagination, sérialisation, et gestion avancée des erreurs HTTP.
+
+## 🚀 Fonctionnalités
+*   Consultation du catalogue de téléphones mobiles.
+*   Gestion des clients (ajout, suppression, consultation).
+*   Sécurisation complète des routes via JSON Web Token (JWT).
+*   Auto-découverte (HATEOAS) et pagination des résultats.
+*   Système de cache pour optimiser les performances.
+
+## 🛠️ Technologies Utilisées
+*   **Framework :** Symfony
+*   **Authentification :** LexikJWTAuthenticationBundle
+*   **Documentation :** NelmioApiDocBundle (Swagger/OpenAPI)
+*   **Base de données :** MySQL (Doctrine)
+
+## ⚙️ Installation
+1. `git clone https://github.com/Marc-Alban/bilemo-api.git`
+2. `composer install`
+3. Configurer `.env` pour la base de données.
+4. Générer les clés SSL pour JWT :
+   ```bash
+   php bin/console lexik:jwt:generate-keypair
+   ```
+5. Charger les fixtures (données de test) : `php bin/console doctrine:fixtures:load`
