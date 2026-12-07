@@ -1,8 +1,26 @@
 version: '3.8'
+
 services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bilemo
+      MYSQL_USER: bilemo
+      MYSQL_PASSWORD: bilemo
+    volumes:
+      - db-data:/var/lib/mysql
+
   web:
     build: .
     ports:
       - "8080:80"
-    volumes:
-      - .:/var/www/html
+    environment:
+      APP_ENV: dev
+      APP_SECRET: <change-me>
+      DATABASE_URL: mysql://bilemo:bilemo@db:3306/bilemo?serverVersion=8.0
+    depends_on:
+      - db
+
+volumes:
+  db-data:
